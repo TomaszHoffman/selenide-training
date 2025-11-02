@@ -1,0 +1,20 @@
+# IntelliJ
+.idea/
+*.iml
+*.iws
+out/
+
+# Maven
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+
+# Allure
+allure-results/
+allure-report/
+
+# OS
+.DS_Store
+
+# Logs
+*.log

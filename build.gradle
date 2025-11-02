@@ -1,0 +1,47 @@
+plugins {
+    id 'java'
+    id 'io.qameta.allure' version '2.11.2'
+}
+
+group = 'org.example'
+version = '1.0-SNAPSHOT'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(20)
+    }
+}
+
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // Selenide - do testów UI
+    testImplementation 'com.codeborne:selenide:7.0.4'
+
+    // JUnit 5 - framework testowy
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.1'
+
+    // Allure - piękne raporty
+    testImplementation 'io.qameta.allure:allure-selenide:2.25.0'
+    testImplementation 'io.qameta.allure:allure-junit5:2.25.0'
+
+    // Logger (żeby nie było warningów)
+    testImplementation 'org.slf4j:slf4j-simple:2.0.9'
+}
+
+test {
+    useJUnitPlatform()
+
+    // Pokaż wyniki w konsoli
+    testLogging {
+        events "passed", "skipped", "failed"
+    }
+}
+
+// Konfiguracja Allure
+allure {
+    version = '2.25.0'
+}
